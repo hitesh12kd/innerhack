@@ -1,0 +1,10 @@
+.env
+.env.*
+.git/
+.runtime/
+.venv/
+__pycache__/
+*.py[cod]
+charts/
+results.json
+mutation_results.json

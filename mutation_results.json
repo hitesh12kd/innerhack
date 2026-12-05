@@ -1,0 +1,162 @@
+[
+  {
+    "test_id": 1,
+    "task_type": "bar_chart",
+    "answer": "C",
+    "ground_truth": "C",
+    "expected_correct": true,
+    "verified_correct": true,
+    "passed": true,
+    "mutation_caught": null
+  },
+  {
+    "test_id": 2,
+    "task_type": "bar_chart",
+    "answer": "A",
+    "ground_truth": "C",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 3,
+    "task_type": "bar_chart",
+    "answer": "The answer is A, but C is tallest.",
+    "ground_truth": "C",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 4,
+    "task_type": "bar_chart",
+    "answer": "ERROR: model unavailable for chart C",
+    "ground_truth": "C",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 5,
+    "task_type": "pie_chart",
+    "answer": "The answer is D.",
+    "ground_truth": "D",
+    "expected_correct": true,
+    "verified_correct": true,
+    "passed": true,
+    "mutation_caught": null
+  },
+  {
+    "test_id": 6,
+    "task_type": "pie_chart",
+    "answer": "A",
+    "ground_truth": "D",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 7,
+    "task_type": "pie_chart",
+    "answer": "D is largest, not A.",
+    "ground_truth": "D",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 8,
+    "task_type": "pie_chart",
+    "answer": "ERROR: model unavailable for slice D",
+    "ground_truth": "D",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 9,
+    "task_type": "shape_count",
+    "answer": "There are 5 circles.",
+    "ground_truth": "5",
+    "expected_correct": true,
+    "verified_correct": true,
+    "passed": true,
+    "mutation_caught": null
+  },
+  {
+    "test_id": 10,
+    "task_type": "shape_count",
+    "answer": "15 circles.",
+    "ground_truth": "5",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 11,
+    "task_type": "shape_count",
+    "answer": "I count 5 circles and 2 squares.",
+    "ground_truth": "5",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 12,
+    "task_type": "shape_count",
+    "answer": "ERROR: Could not count 5 circles",
+    "ground_truth": "5",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 13,
+    "task_type": "text_reading",
+    "answer": "The word is \"VISION\".",
+    "ground_truth": "VISION",
+    "expected_correct": true,
+    "verified_correct": true,
+    "passed": true,
+    "mutation_caught": null
+  },
+  {
+    "test_id": 14,
+    "task_type": "text_reading",
+    "answer": "DATA",
+    "ground_truth": "VISION",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 15,
+    "task_type": "text_reading",
+    "answer": "The word is VISION, with DATA below it.",
+    "ground_truth": "VISION",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 16,
+    "task_type": "text_reading",
+    "answer": "ERROR: OCR failed on VISION",
+    "ground_truth": "VISION",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  }
+]
