@@ -11,6 +11,7 @@
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3153 0,transparent 50%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
     .wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{padding:52px 0 28px}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.top h1{font-size:clamp(36px,6vw,62px);line-height:1.02;letter-spacing:-.055em;margin:12px 0}.top p{color:var(--muted);max-width:640px;margin:0;font-size:17px}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px;margin-top:20px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #8ee0b077}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 30px}.stat,.task,.type{border:1px solid var(--line);background:#111a2edb;border-radius:16px}.stat{padding:17px 19px}.stat label{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:29px;letter-spacing:-.04em;margin-top:3px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:36px 0 14px}.section-head h2{margin:0;font-size:19px}.section-head span{color:var(--muted);font-size:12px}.types{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.type{padding:15px}.type span{display:block;color:var(--muted);font-size:12px}.type strong{font-size:21px}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar input,.toolbar select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}.toolbar input{min-width:210px;flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 50px}.task{overflow:hidden}.task img{display:block;width:100%;aspect-ratio:1.55;object-fit:contain;background:#f8fafc;padding:10px}.task-body{padding:15px 17px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}.status{font-size:11px;font-weight:800;letter-spacing:.06em}.status.ok{color:var(--green)}.status.bad{color:var(--red)}.task h3{font-size:15px;margin:11px 0 7px}.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.answer div{background:#0b1020;border-radius:10px;padding:9px 11px;min-width:0}.answer small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.answer b{display:block;overflow-wrap:anywhere;margin-top:3px}details{border-top:1px solid var(--line);margin-top:13px;padding-top:10px;color:var(--muted);font-size:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--amber);font:12px/1.5 ui-monospace,monospace;margin:7px 0 0}.empty,.error{border:1px dashed var(--line);border-radius:14px;padding:26px;color:var(--muted);grid-column:1/-1}.error{color:var(--red)}footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);font-size:12px}
+    .analyzer{border:1px solid var(--line);background:linear-gradient(135deg,#111a2e,#10182b);border-radius:18px;padding:20px;margin:32px 0}.analyzer-intro{color:var(--muted);margin:6px 0 18px;max-width:700px}.analysis-layout{display:grid;grid-template-columns:1fr .8fr;gap:18px}.analysis-form{display:grid;gap:10px}.analysis-form label{font-size:12px;color:var(--muted);font-weight:700}.analysis-form input,.analysis-form select,.analysis-form textarea{width:100%;background:#0b1020;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}.analysis-form textarea{min-height:90px;resize:vertical}.analysis-form button{background:var(--cyan);color:#09202a;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer}.analysis-form button:disabled{opacity:.55;cursor:wait}.fine-print{font-size:11px;color:var(--muted);margin:0}.analysis-side{display:grid;align-content:start;gap:12px}.preview{display:none;width:100%;max-height:300px;object-fit:contain;background:#f8fafc;border-radius:12px;padding:8px}.analysis-result{border:1px dashed var(--line);border-radius:12px;padding:16px;min-height:72px;color:var(--muted);overflow-wrap:anywhere}.analysis-result h3{color:var(--text);font-size:13px;margin:0 0 6px}.analysis-result p{margin:0}.analysis-result .live-answer{font-size:18px;color:var(--cyan)}.analysis-result .live-status{display:inline-block;margin-top:10px;font-size:12px;font-weight:800}.analysis-result .live-status.ok{color:var(--green)}.analysis-result .live-status.bad{color:var(--red)}
     @media(max-width:760px){.types{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.top{padding-top:38px}}@media(max-width:440px){.stats{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.toolbar{width:100%}.toolbar input{min-width:100%}}
   </style>
 </head>
@@ -30,6 +31,35 @@
     <section>
       <div class="section-head"><h2>Accuracy by task family</h2><span id="seed-label"></span></div>
       <div class="types" id="types"></div>
+    </section>
+    <section class="analyzer" aria-labelledby="analyzer-title">
+      <div class="eyebrow">Live Gemini analysis</div>
+      <div class="section-head"><h2 id="analyzer-title">Ask a question about an image</h2></div>
+      <p class="analyzer-intro">Upload your own chart, diagram, or other image and ask Gemini a visual question. Add a known answer and task family to verify the response.</p>
+      <div class="analysis-layout">
+        <form class="analysis-form" id="analysis-form">
+          <label for="analysis-image">Image (PNG, JPEG, or WebP; up to 3 MB)</label>
+          <input id="analysis-image" type="file" accept="image/png,image/jpeg,image/webp" required>
+          <label for="analysis-question">Question</label>
+          <textarea id="analysis-question" maxlength="500" placeholder="What is the highest value in this chart?" required></textarea>
+          <label for="analysis-ground-truth">Known answer (optional)</label>
+          <input id="analysis-ground-truth" maxlength="80" placeholder="Example: C">
+          <label for="analysis-task-type">Task family (required when checking an answer)</label>
+          <select id="analysis-task-type">
+            <option value="">Do not verify</option>
+            <option value="bar_chart">Bar chart</option>
+            <option value="pie_chart">Pie chart</option>
+            <option value="shape_count">Circle counting</option>
+            <option value="text_reading">Text reading</option>
+          </select>
+          <button id="analysis-submit" type="submit">Analyze image with Gemini</button>
+          <p class="fine-print">The image and question are sent to the Gemini API. This app does not save uploaded images. Do not upload sensitive images.</p>
+        </form>
+        <div class="analysis-side">
+          <img class="preview" id="analysis-preview" alt="Selected image preview">
+          <div class="analysis-result" id="analysis-result" role="status" aria-live="polite">Your answer and optional verification will appear here.</div>
+        </div>
+      </div>
     </section>
     <section>
       <div class="section-head"><h2>Benchmark tasks</h2><div class="toolbar"><input id="search" type="search" placeholder="Search questions or answers" aria-label="Search benchmark tasks"><select id="filter" aria-label="Filter by task family"><option value="all">All task families</option></select></div></div>
@@ -73,6 +103,43 @@
         render();
       }catch(error){document.querySelector("#run-label").textContent="Results unavailable";document.querySelector("#tasks").innerHTML=`<div class="error">${esc(error.message)}</div>`;}
     }
+    const analysisForm=document.querySelector("#analysis-form");
+    const analysisFile=document.querySelector("#analysis-image");
+    const analysisPreview=document.querySelector("#analysis-preview");
+    const analysisResult=document.querySelector("#analysis-result");
+    const analysisButton=document.querySelector("#analysis-submit");
+    analysisFile.addEventListener("change",()=>{
+      const file=analysisFile.files?.[0];
+      if(!file){analysisPreview.removeAttribute("src");analysisPreview.style.display="none";return;}
+      analysisPreview.src=URL.createObjectURL(file);analysisPreview.style.display="block";
+    });
+    analysisForm.addEventListener("submit",async event=>{
+      event.preventDefault();
+      const file=analysisFile.files?.[0];
+      const question=document.querySelector("#analysis-question").value.trim();
+      const groundTruth=document.querySelector("#analysis-ground-truth").value.trim();
+      const taskType=document.querySelector("#analysis-task-type").value;
+      if(!file||!question){analysisResult.textContent="Choose an image and enter a question first.";return;}
+      if(file.size>3*1024*1024){analysisResult.textContent="That image is larger than 3 MB. Choose a smaller file.";return;}
+      if(groundTruth&&!taskType){analysisResult.textContent="Choose a task family to verify the known answer.";return;}
+      analysisButton.disabled=true;analysisButton.textContent="Analyzing image…";
+      analysisResult.textContent="Sending image and question to Gemini…";
+      try{
+        const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Could not read this image."));reader.readAsDataURL(file);});
+        const imageBase64=String(dataUrl).split(",",2)[1];
+        const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image_base64:imageBase64,mime_type:file.type,question,ground_truth:groundTruth,task_type:taskType})});
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||`Analysis failed (${response.status})`);
+        analysisResult.replaceChildren();
+        const title=document.createElement("h3");title.textContent=`Gemini answer · ${result.model||"vision model"}`;
+        const answer=document.createElement("p");answer.className="live-answer";answer.textContent=result.answer;
+        analysisResult.append(title,answer);
+        if(typeof result.correct==="boolean"){
+          const status=document.createElement("span");status.className=`live-status ${result.correct?"ok":"bad"}`;status.textContent=result.correct?"MATCHES THE KNOWN ANSWER":"DOES NOT MATCH THE KNOWN ANSWER";analysisResult.append(status);
+        }
+      }catch(error){analysisResult.textContent=error.message||"Analysis failed. Try again.";}
+      finally{analysisButton.disabled=false;analysisButton.textContent="Analyze image with Gemini";}
+    });
     document.querySelector("#filter").addEventListener("change",render);
     document.querySelector("#search").addEventListener("input",render);
     start();

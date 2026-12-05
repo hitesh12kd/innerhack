@@ -62,9 +62,11 @@ Set `BENCHMARK_SEED` in `.env` to reproduce the generated task content. The dash
 
 ## Deploy the results dashboard to Vercel
 
-The Vercel site serves the static dashboard and the most recently committed benchmark results; run `python pipeline.py` locally before pushing to refresh `public/results.json` and `public/charts/`. The hosted dashboard does not need the Gemini API key because model requests run through the local benchmark command.
+The Vercel site serves the benchmark dashboard and the most recently committed results. Run `python pipeline.py` locally before pushing to refresh `public/results.json` and `public/charts/`.
 
-Import `https://github.com/hitesh12kd/innerhack` as a project in Vercel. The repository's `vercel.json` sets `public/` as the output directory, so no framework build command or runtime secrets are needed. Push updates to `main` to trigger new deployments after the GitHub repository is connected.
+The hosted page also has a live image-analysis form. It sends an uploaded PNG, JPEG, or WebP image (up to 3 MB) and the question to the `/api/analyze` Python Function, which calls Gemini and can compare the response with a supplied ground truth. Set `GEMINI_API_KEY` in the Vercel project's Environment Variables; keep it out of GitHub and do not add it to `public/`. Image and question requests are sent to Gemini for analysis. The project does not save uploaded images.
+
+Import `https://github.com/hitesh12kd/innerhack` as a project in Vercel. The repository's `vercel.json` sets `public/` as the static output and gives the analysis function up to 60 seconds. Push updates to `main` to trigger new deployments after the GitHub repository is connected.
 
 ## Interpreting results
 
