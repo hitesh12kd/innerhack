@@ -81,6 +81,56 @@
   },
   {
     "test_id": 9,
+    "task_type": "spatial_relation",
+    "answer": "B",
+    "ground_truth": "B",
+    "expected_correct": true,
+    "verified_correct": true,
+    "passed": true,
+    "mutation_caught": null
+  },
+  {
+    "test_id": 10,
+    "task_type": "spatial_relation",
+    "answer": "D",
+    "ground_truth": "B",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 11,
+    "task_type": "line_chart",
+    "answer": "C to D",
+    "ground_truth": "C to D",
+    "expected_correct": true,
+    "verified_correct": true,
+    "passed": true,
+    "mutation_caught": null
+  },
+  {
+    "test_id": 12,
+    "task_type": "line_chart",
+    "answer": "The answer is C to D, not B to C.",
+    "ground_truth": "C to D",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 13,
+    "task_type": "line_chart",
+    "answer": "ERROR: chart could not be read",
+    "ground_truth": "C to D",
+    "expected_correct": false,
+    "verified_correct": false,
+    "passed": true,
+    "mutation_caught": true
+  },
+  {
+    "test_id": 14,
     "task_type": "shape_count",
     "answer": "There are 5 circles.",
     "ground_truth": "5",
@@ -90,7 +140,7 @@
     "mutation_caught": null
   },
   {
-    "test_id": 10,
+    "test_id": 15,
     "task_type": "shape_count",
     "answer": "15 circles.",
     "ground_truth": "5",
@@ -100,7 +150,7 @@
     "mutation_caught": true
   },
   {
-    "test_id": 11,
+    "test_id": 16,
     "task_type": "shape_count",
     "answer": "I count 5 circles and 2 squares.",
     "ground_truth": "5",
@@ -110,7 +160,7 @@
     "mutation_caught": true
   },
   {
-    "test_id": 12,
+    "test_id": 17,
     "task_type": "shape_count",
     "answer": "ERROR: Could not count 5 circles",
     "ground_truth": "5",
@@ -120,7 +170,7 @@
     "mutation_caught": true
   },
   {
-    "test_id": 13,
+    "test_id": 18,
     "task_type": "text_reading",
     "answer": "The word is \"VISION\".",
     "ground_truth": "VISION",
@@ -130,7 +180,17 @@
     "mutation_caught": null
   },
   {
-    "test_id": 14,
+    "test_id": 19,
+    "task_type": "text_reading",
+    "answer": "The word is “VISION”.",
+    "ground_truth": "VISION",
+    "expected_correct": true,
+    "verified_correct": true,
+    "passed": true,
+    "mutation_caught": null
+  },
+  {
+    "test_id": 20,
     "task_type": "text_reading",
     "answer": "DATA",
     "ground_truth": "VISION",
@@ -140,7 +200,7 @@
     "mutation_caught": true
   },
   {
-    "test_id": 15,
+    "test_id": 21,
     "task_type": "text_reading",
     "answer": "The word is VISION, with DATA below it.",
     "ground_truth": "VISION",
@@ -150,7 +210,7 @@
     "mutation_caught": true
   },
   {
-    "test_id": 16,
+    "test_id": 22,
     "task_type": "text_reading",
     "answer": "ERROR: OCR failed on VISION",
     "ground_truth": "VISION",

@@ -19,7 +19,7 @@ from verifier import verify
 load_dotenv()
 MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 ALLOWED_MIME_TYPES = {"image/png", "image/jpeg", "image/webp"}
-ALLOWED_TASK_TYPES = {"bar_chart", "pie_chart", "shape_count", "text_reading"}
+ALLOWED_TASK_TYPES = {"bar_chart", "pie_chart", "shape_count", "text_reading", "line_chart", "spatial_relation"}
 MAX_IMAGE_BYTES = 3 * 1024 * 1024
 MIN_REQUEST_INTERVAL = 10
 _last_request_by_ip = {}

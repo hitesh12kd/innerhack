@@ -22,32 +22,42 @@ results, error = load_results()
 if error:
     st.error(error)
     st.stop()
-total = len(results)
-correct = sum(bool(item.get("correct")) for item in results)
+evaluated = [item for item in results if item.get("evaluation_status", "evaluated") == "evaluated"]
+errors = [item for item in results if item.get("evaluation_status") == "error"]
+total = len(evaluated)
+correct = sum(bool(item.get("correct")) for item in evaluated)
+models = sorted({item.get("model") for item in results if item.get("model")})
+types = sorted({item.get("task_type", "unknown") for item in results})
 cols = st.columns(3)
-cols[0].metric("Total Tests", total)
+cols[0].metric("Evaluated Responses", total, f"{len(errors)} API errors" if errors else None)
 cols[1].metric("Correct", correct)
 cols[2].metric("Overall Accuracy", f"{100*correct/total if total else 0:.1f}%")
+if models:
+    st.subheader("Model comparison")
+    comparison = []
+    for model in models:
+        group = [item for item in evaluated if item.get("model") == model]
+        score = sum(bool(item.get("correct")) for item in group)
+        comparison.append({"Model": model, "Correct": f"{score}/{len(group)}", "Accuracy": f"{100*score/len(group) if group else 0:.1f}%"})
+    st.dataframe(comparison, use_container_width=True, hide_index=True)
 st.divider()
 st.subheader("Accuracy by Task Type")
-types = ("bar_chart", "pie_chart", "shape_count", "text_reading")
-for col, task_type in zip(st.columns(4), types):
-    group = [x for x in results if x.get("task_type") == task_type]
+for col, task_type in zip(st.columns(min(6, len(types))), types):
+    group = [x for x in evaluated if x.get("task_type") == task_type]
     count = sum(bool(x.get("correct")) for x in group)
     col.metric(task_type, f"{100*count/len(group) if group else 0:.1f}%", f"{count}/{len(group)} correct")
 st.divider()
-selection = st.selectbox("Filter tests", ["All", "Correct Only", "Wrong Only", *types])
-if selection == "Correct Only":
-    filtered = [x for x in results if x.get("correct")]
-elif selection == "Wrong Only":
-    filtered = [x for x in results if not x.get("correct")]
-elif selection == "All":
-    filtered = results
-else:
-    filtered = [x for x in results if x.get("task_type") == selection]
+filters = st.columns(2)
+selection = filters[0].selectbox("Filter task family", ["All", *types])
+model_selection = filters[1].selectbox("Filter model", ["All", *models])
+correctness = st.selectbox("Filter result", ["All", "Correct Only", "Wrong Only"])
+filtered = [x for x in results if (selection == "All" or x.get("task_type") == selection)
+            and (model_selection == "All" or x.get("model") == model_selection)
+            and x.get("evaluation_status", "evaluated") == "evaluated"
+            and (correctness == "All" or bool(x.get("correct")) == (correctness == "Correct Only"))]
 for item in filtered:
     icon = "CORRECT" if item.get("correct") else "WRONG"
-    with st.expander(f"Test {item.get('test_id', '?')} | {item.get('task_type', 'unknown')} | {icon}"):
+    with st.expander(f"{item.get('model', 'Model')} | Test {item.get('test_id', '?')} | {item.get('task_type', 'unknown')} | {icon}"):
         left, right = st.columns(2)
         image_path = item.get("image_path", "")
         if not os.path.isabs(image_path):
@@ -61,6 +71,7 @@ for item in filtered:
             st.markdown(f"**Question:** {item.get('question', '')}")
             st.markdown(f"**Ground Truth:** {item.get('ground_truth', '')}")
             st.markdown(f"**AI Answer:** {item.get('ai_answer', '')}")
+            st.markdown(f"**Model:** {item.get('model', 'unknown')}")
             metadata = item.get("metadata")
             if metadata:
                 st.markdown("**Ground truth source metadata**")

@@ -4,9 +4,9 @@ Visual Task Factory creates synthetic image questions with known answers, asks a
 
 ## What it does
 
-- Generates bar charts, pie charts, circle-counting images, and single-word images.
+- Generates six task families: bar charts, pie charts, circle counting, text reading, line-chart trend reading, and left/right spatial relations.
 - Stores each question, ground truth, image path, and task metadata with the model response.
-- Reports accuracy overall and by task family in the terminal and dashboard.
+- Compares multiple vision models on the same generated images and reports accuracy overall, by model, and by task family.
 - Runs deterministic verifier cases for valid answers, wrong answers, ambiguous answers, and API errors.
 
 The ground truth is generated before the model sees the image. The model receives only the image and question; the verifier compares its response to the saved ground truth.
@@ -16,7 +16,7 @@ The ground truth is generated before the model sees the image. The model receive
 - Python 3.11 or newer
 - A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
 
-The default model is `gemini-3.5-flash-lite`. Set `GEMINI_MODEL` in `.env` to select another model available to your API key.
+The default comparison runs `gemini-3.5-flash-lite` and `gemini-3.8-flash`. Set `GEMINI_MODELS` to a comma-separated list of model IDs available to your API key. If you set only `GEMINI_MODEL`, the pipeline compares that model with `gemini-3.8-flash` by default.
 
 ## Install and configure
 
@@ -56,9 +56,9 @@ python mutation_tester.py
 streamlit run dashboard.py
 ```
 
-The pipeline generates 20 tasks (five per family), saves images in `charts/`, and writes `results.json`. Each result includes the benchmark seed and source metadata used to determine the ground truth. The verifier accepts only one unambiguous answer and marks API errors incorrect. The mutation command writes validation cases to `mutation_results.json` without changing the benchmark images.
+The pipeline generates 30 shared tasks (five per family) and evaluates each with every model in `GEMINI_MODELS`. It saves images in a unique `charts/runs/` directory and writes one result row per task/model to `results.json`. Each row includes the benchmark seed and source metadata used to determine ground truth. API failures are shown separately from accuracy, and a run with no successful model answers leaves the previous results intact. The mutation command writes validation cases to `mutation_results.json` without changing benchmark images.
 
-Set `BENCHMARK_SEED` in `.env` to reproduce the generated task content. The dashboard opens at `http://localhost:8501` and shows overall and per-family accuracy, images, answers, and ground-truth metadata.
+Set `BENCHMARK_SEED` to reproduce the generated task content and `BENCHMARK_TASKS` to choose a run size from 1 to 600. Use a task count divisible by six to balance all families. All models in a run receive the same generated tasks, making the comparison paired. The dashboard opens at `http://localhost:8501` and shows model comparison, per-family accuracy, images, answers, and ground-truth metadata.
 
 ## Deploy the results dashboard to Vercel
 
@@ -70,4 +70,4 @@ Import `https://github.com/hitesh12kd/innerhack` as a project in Vercel. The rep
 
 ## Interpreting results
 
-The benchmark uses controlled synthetic images, so its score describes performance on these task families and prompts. A single 20-task run is a smoke benchmark, not a broad estimate of real-world visual understanding. Use more tasks, multiple seeds, and additional models before drawing broader conclusions.
+The benchmark uses controlled synthetic images, so its score describes performance on these task families and prompts. It now supports paired multi-model runs and configurable sizes; use larger runs and multiple seeds before drawing broader conclusions about real-world visual understanding.

@@ -14,7 +14,9 @@
       "E": 41
     },
     "ai_answer": "A",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 2,
@@ -30,7 +32,9 @@
       "D": 11
     },
     "ai_answer": "C",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 3,
@@ -43,7 +47,9 @@
       "count": 7
     },
     "ai_answer": "7",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 4,
@@ -56,7 +62,9 @@
       "word": "VISION"
     },
     "ai_answer": "VISION",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 5,
@@ -73,7 +81,9 @@
       "E": 56
     },
     "ai_answer": "D",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 6,
@@ -89,7 +99,9 @@
       "D": 18
     },
     "ai_answer": "B",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 7,
@@ -102,7 +114,9 @@
       "count": 7
     },
     "ai_answer": "6",
-    "correct": false
+    "correct": false,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 8,
@@ -115,7 +129,9 @@
       "word": "LAYER"
     },
     "ai_answer": "LAYER",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 9,
@@ -132,7 +148,9 @@
       "E": 38
     },
     "ai_answer": "B",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 10,
@@ -148,7 +166,9 @@
       "D": 10
     },
     "ai_answer": "B",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 11,
@@ -161,7 +181,9 @@
       "count": 2
     },
     "ai_answer": "2",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 12,
@@ -174,7 +196,9 @@
       "word": "LAYER"
     },
     "ai_answer": "LAYER",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 13,
@@ -191,7 +215,9 @@
       "E": 69
     },
     "ai_answer": "D",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 14,
@@ -207,7 +233,9 @@
       "D": 5
     },
     "ai_answer": "C",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 15,
@@ -220,7 +248,9 @@
       "count": 7
     },
     "ai_answer": "7",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 16,
@@ -233,7 +263,9 @@
       "word": "IMAGE"
     },
     "ai_answer": "IMAGE",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 17,
@@ -250,7 +282,9 @@
       "E": 20
     },
     "ai_answer": "D",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 18,
@@ -266,7 +300,9 @@
       "D": 9
     },
     "ai_answer": "B",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 19,
@@ -279,7 +315,9 @@
       "count": 6
     },
     "ai_answer": "6",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   },
   {
     "test_id": 20,
@@ -292,6 +330,8 @@
       "word": "IMAGE"
     },
     "ai_answer": "IMAGE",
-    "correct": true
+    "correct": true,
+    "model": "gemini-3.5-flash-lite",
+    "evaluation_status": "evaluated"
   }
 ]

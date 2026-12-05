@@ -29,6 +29,10 @@
       <div class="stat"><label>Overall accuracy</label><strong id="accuracy">—</strong></div>
     </section>
     <section>
+      <div class="section-head"><h2>Accuracy by model</h2></div>
+      <div class="types" id="model-comparison"></div>
+    </section>
+    <section>
       <div class="section-head"><h2>Accuracy by task family</h2><span id="seed-label"></span></div>
       <div class="types" id="types"></div>
     </section>
@@ -51,6 +55,8 @@
             <option value="pie_chart">Pie chart</option>
             <option value="shape_count">Circle counting</option>
             <option value="text_reading">Text reading</option>
+            <option value="line_chart">Line chart</option>
+            <option value="spatial_relation">Spatial relation</option>
           </select>
           <button id="analysis-submit" type="submit">Analyze image with Gemini</button>
           <p class="fine-print">The image and question are sent to the Gemini API. This app does not save uploaded images. Do not upload sensitive images.</p>
@@ -68,7 +74,7 @@
     <footer>Ground truth is generated independently from the model response. Scores describe this synthetic benchmark run.</footer>
   </main>
   <script>
-    const labels={bar_chart:"Bar charts",pie_chart:"Pie charts",shape_count:"Circle counting",text_reading:"Text reading"};
+    const labels={bar_chart:"Bar charts",pie_chart:"Pie charts",shape_count:"Circle counting",text_reading:"Text reading",line_chart:"Line charts",spatial_relation:"Spatial relations"};
     const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
     let rows=[];
     function render(){
@@ -79,9 +85,9 @@
       host.innerHTML=filtered.map(row=>{
         const image=String(row.image_path||"").replace(/^\/+/,"");
         const answer=String(row.ai_answer||"");
-        const status=row.correct?'<span class="status ok">CORRECT</span>':'<span class="status bad">INCORRECT</span>';
+        const status=row.evaluation_status==="error"?'<span class="status bad">API ERROR</span>':row.correct?'<span class="status ok">CORRECT</span>':'<span class="status bad">INCORRECT</span>';
         const metadata=Object.keys(row.metadata||{}).length?`<details><summary>Ground-truth source metadata</summary><pre>${esc(JSON.stringify(row.metadata,null,2))}</pre></details>`:"";
-        return `<article class="task"><img src="/${esc(image)}" alt="${esc(labels[row.task_type]||row.task_type)} task image" loading="lazy"><div class="task-body"><div class="row"><span class="tag">${esc(labels[row.task_type]||row.task_type)}</span>${status}</div><h3>Test ${String(row.test_id).padStart(2,"0")}: ${esc(row.question)}</h3><div class="answer"><div><small>Ground truth</small><b>${esc(row.ground_truth)}</b></div><div><small>Model answer</small><b>${esc(answer)}</b></div></div>${metadata}</div></article>`;
+        return `<article class="task"><img src="/${esc(image)}" alt="${esc(labels[row.task_type]||row.task_type)} task image" loading="lazy"><div class="task-body"><div class="row"><span class="tag">${esc(labels[row.task_type]||row.task_type)} Â· ${esc(row.model||"model")}</span>${status}</div><h3>Test ${String(row.test_id).padStart(2,"0")}: ${esc(row.question)}</h3><div class="answer"><div><small>Ground truth</small><b>${esc(row.ground_truth)}</b></div><div><small>Model answer</small><b>${esc(answer)}</b></div></div>${metadata}</div></article>`;
       }).join("");
     }
     async function start(){
@@ -90,15 +96,19 @@
         if(!response.ok)throw new Error(`Could not load results.json (${response.status})`);
         const data=await response.json();if(!Array.isArray(data))throw new Error("results.json must contain a list of task results");
         rows=data;
-        const total=rows.length, correct=rows.filter(row=>row.correct).length;
+        const evaluated=rows.filter(row=>row.evaluation_status!=="error"), errors=rows.length-evaluated.length;
+        const total=evaluated.length, correct=evaluated.filter(row=>row.correct).length;
         document.querySelector("#total").textContent=total;
         document.querySelector("#correct").textContent=`${correct}/${total}`;
         document.querySelector("#accuracy").textContent=`${total?Math.round(correct/total*1000)/10:0}%`;
         const seeds=[...new Set(rows.map(row=>row.seed).filter(seed=>seed!==undefined))];
-        document.querySelector("#seed-label").textContent=seeds.length?`Reproducible seed: ${seeds.join(", ")}`:"";
-        document.querySelector("#run-label").textContent=`Latest run · ${total} tasks · ${correct} correct`;
-        const counts=Object.keys(labels).map(name=>{const group=rows.filter(row=>row.task_type===name), count=group.filter(row=>row.correct).length;return `<div class="type"><span>${labels[name]}</span><strong>${group.length?Math.round(count/group.length*100):0}%</strong><span>${count} of ${group.length} correct</span></div>`;});
+        const models=[...new Set(rows.map(row=>row.model).filter(Boolean))];
+        const provenance=[seeds.length?`Seed: ${seeds.join(", ")}`:"",models.length?`Model: ${models.join(", ")}`:""];
+        document.querySelector("#seed-label").textContent=provenance.filter(Boolean).join(" · ");
+        document.querySelector("#run-label").textContent=`Latest run · ${total} evaluated · ${correct} correct${errors?` · ${errors} API errors`:""}`;
+        const counts=Object.keys(labels).map(name=>{const group=evaluated.filter(row=>row.task_type===name), count=group.filter(row=>row.correct).length;return `<div class="type"><span>${labels[name]}</span><strong>${group.length?Math.round(count/group.length*100):0}%</strong><span>${count} of ${group.length} correct</span></div>`;});
         document.querySelector("#types").innerHTML=counts.join("");
+        document.querySelector("#model-comparison").innerHTML=models.map(model=>{const group=evaluated.filter(row=>row.model===model), score=group.filter(row=>row.correct).length;return `<div class="type"><span>${esc(model)}</span><strong>${group.length?Math.round(score/group.length*1000)/10:0}%</strong><span>${score} of ${group.length} evaluated</span></div>`;}).join("");
         const select=document.querySelector("#filter");for(const name of Object.keys(labels)){select.insertAdjacentHTML("beforeend",`<option value="${name}">${labels[name]}</option>`);}
         render();
       }catch(error){document.querySelector("#run-label").textContent="Results unavailable";document.querySelector("#tasks").innerHTML=`<div class="error">${esc(error.message)}</div>`;}

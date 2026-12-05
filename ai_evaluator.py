@@ -2,7 +2,6 @@
 import mimetypes
 import os
 import time
-
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -10,10 +9,13 @@ from google.genai import types
 load_dotenv()
 API_KEY = os.getenv("GEMINI_API_KEY")
 MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+MODEL_NAMES = list(dict.fromkeys(
+    name.strip() for name in os.getenv("GEMINI_MODELS", f"{MODEL_NAME},gemini-3.8-flash").split(",") if name.strip()
+))
 CLIENT = genai.Client(api_key=API_KEY) if API_KEY else None
 
 
-def ask_ai(image_path, question):
+def ask_ai(image_path, question, model=None):
     """Ask Gemini about a local image; return errors as explicit non-answers."""
     try:
         if CLIENT is None:
@@ -24,7 +26,7 @@ def ask_ai(image_path, question):
         with open(image_path, "rb") as image_file:
             image = types.Part.from_bytes(data=image_file.read(), mime_type=mime_type)
         response = CLIENT.models.generate_content(
-            model=MODEL_NAME,
+            model=model or MODEL_NAME,
             contents=[question, image],
         )
         answer = getattr(response, "text", None)
