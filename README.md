@@ -60,6 +60,12 @@ The pipeline generates 20 tasks (five per family), saves images in `charts/`, an
 
 Set `BENCHMARK_SEED` in `.env` to reproduce the generated task content. The dashboard opens at `http://localhost:8501` and shows overall and per-family accuracy, images, answers, and ground-truth metadata.
 
+## Deploy the results dashboard to Vercel
+
+The Vercel site serves the static dashboard and the most recently committed benchmark results; run `python pipeline.py` locally before pushing to refresh `public/results.json` and `public/charts/`. The hosted dashboard does not need the Gemini API key because model requests run through the local benchmark command.
+
+Import `https://github.com/hitesh12kd/innerhack` as a project in Vercel. The repository's `vercel.json` sets `public/` as the output directory, so no framework build command or runtime secrets are needed. Push updates to `main` to trigger new deployments after the GitHub repository is connected.
+
 ## Interpreting results
 
 The benchmark uses controlled synthetic images, so its score describes performance on these task families and prompts. A single 20-task run is a smoke benchmark, not a broad estimate of real-world visual understanding. Use more tasks, multiple seeds, and additional models before drawing broader conclusions.

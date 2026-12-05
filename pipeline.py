@@ -2,12 +2,14 @@
 import json
 import os
 import random
+import shutil
 from ai_evaluator import ask_ai
 from image_generator import generate_task
 from verifier import verify
 
 NUM_TESTS = 20
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
 SEED = int(os.getenv("BENCHMARK_SEED", "42"))
 
 def main():
@@ -23,6 +25,9 @@ def main():
     path = os.path.join(ROOT_DIR, "results.json")
     with open(path, "w", encoding="utf-8") as file:
         json.dump(results, file, indent=2, ensure_ascii=False)
+    os.makedirs(PUBLIC_DIR, exist_ok=True)
+    shutil.copy2(path, os.path.join(PUBLIC_DIR, "results.json"))
+    shutil.copytree(os.path.join(ROOT_DIR, "charts"), os.path.join(PUBLIC_DIR, "charts"), dirs_exist_ok=True)
     print("\nAccuracy by task type")
     for task_type in ("bar_chart", "pie_chart", "shape_count", "text_reading"):
         group = [item for item in results if item["task_type"] == task_type]
@@ -31,6 +36,7 @@ def main():
     count = sum(item["correct"] for item in results)
     print(f"{'Overall':12} {count}/{len(results)} ({100*count/len(results) if results else 0:.1f}%)")
     print(f"\nSaved results to {path}")
+    print(f"Updated Vercel dashboard assets in {PUBLIC_DIR}")
 
 if __name__ == "__main__":
     main()

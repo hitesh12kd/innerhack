@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="A visual benchmark for chart reading, shape counting, and text recognition.">
+  <title>Visual Task Factory</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--line:#25324c;--text:#f1f5ff;--muted:#9aa8c2;--cyan:#79e3e1;--green:#8ee0b0;--red:#ff9d9d;--amber:#ffd38a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3153 0,transparent 50%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{padding:52px 0 28px}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.top h1{font-size:clamp(36px,6vw,62px);line-height:1.02;letter-spacing:-.055em;margin:12px 0}.top p{color:var(--muted);max-width:640px;margin:0;font-size:17px}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px;margin-top:20px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #8ee0b077}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 30px}.stat,.task,.type{border:1px solid var(--line);background:#111a2edb;border-radius:16px}.stat{padding:17px 19px}.stat label{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:29px;letter-spacing:-.04em;margin-top:3px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:36px 0 14px}.section-head h2{margin:0;font-size:19px}.section-head span{color:var(--muted);font-size:12px}.types{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.type{padding:15px}.type span{display:block;color:var(--muted);font-size:12px}.type strong{font-size:21px}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar input,.toolbar select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}.toolbar input{min-width:210px;flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 50px}.task{overflow:hidden}.task img{display:block;width:100%;aspect-ratio:1.55;object-fit:contain;background:#f8fafc;padding:10px}.task-body{padding:15px 17px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}.status{font-size:11px;font-weight:800;letter-spacing:.06em}.status.ok{color:var(--green)}.status.bad{color:var(--red)}.task h3{font-size:15px;margin:11px 0 7px}.answer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.answer div{background:#0b1020;border-radius:10px;padding:9px 11px;min-width:0}.answer small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.answer b{display:block;overflow-wrap:anywhere;margin-top:3px}details{border-top:1px solid var(--line);margin-top:13px;padding-top:10px;color:var(--muted);font-size:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--amber);font:12px/1.5 ui-monospace,monospace;margin:7px 0 0}.empty,.error{border:1px dashed var(--line);border-radius:14px;padding:26px;color:var(--muted);grid-column:1/-1}.error{color:var(--red)}footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);font-size:12px}
+    @media(max-width:760px){.types{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.top{padding-top:38px}}@media(max-width:440px){.stats{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.toolbar{width:100%}.toolbar input{min-width:100%}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="eyebrow">Visual benchmark · AI evaluation</div>
+      <h1>Visual Task<br>Factory</h1>
+      <p>Controlled image questions with known answers, used to measure how accurately a vision model reads charts, counts shapes, and recognizes text.</p>
+      <div class="pill"><span class="dot"></span><span id="run-label">Loading latest benchmark…</span></div>
+    </header>
+    <section class="stats" aria-label="Benchmark summary">
+      <div class="stat"><label>Tasks evaluated</label><strong id="total">—</strong></div>
+      <div class="stat"><label>Correct answers</label><strong id="correct">—</strong></div>
+      <div class="stat"><label>Overall accuracy</label><strong id="accuracy">—</strong></div>
+    </section>
+    <section>
+      <div class="section-head"><h2>Accuracy by task family</h2><span id="seed-label"></span></div>
+      <div class="types" id="types"></div>
+    </section>
+    <section>
+      <div class="section-head"><h2>Benchmark tasks</h2><div class="toolbar"><input id="search" type="search" placeholder="Search questions or answers" aria-label="Search benchmark tasks"><select id="filter" aria-label="Filter by task family"><option value="all">All task families</option></select></div></div>
+      <div class="grid" id="tasks"><div class="empty">Loading benchmark results…</div></div>
+    </section>
+    <footer>Ground truth is generated independently from the model response. Scores describe this synthetic benchmark run.</footer>
+  </main>
+  <script>
+    const labels={bar_chart:"Bar charts",pie_chart:"Pie charts",shape_count:"Circle counting",text_reading:"Text reading"};
+    const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    let rows=[];
+    function render(){
+      const type=document.querySelector("#filter").value, query=document.querySelector("#search").value.trim().toLowerCase();
+      const filtered=rows.filter(row=>(type==="all"||row.task_type===type)&&(!query||[row.question,row.ground_truth,row.ai_answer,row.task_type].join(" ").toLowerCase().includes(query)));
+      const host=document.querySelector("#tasks");
+      if(!filtered.length){host.innerHTML='<div class="empty">No tasks match this filter.</div>';return;}
+      host.innerHTML=filtered.map(row=>{
+        const image=String(row.image_path||"").replace(/^\/+/,"");
+        const answer=String(row.ai_answer||"");
+        const status=row.correct?'<span class="status ok">CORRECT</span>':'<span class="status bad">INCORRECT</span>';
+        const metadata=Object.keys(row.metadata||{}).length?`<details><summary>Ground-truth source metadata</summary><pre>${esc(JSON.stringify(row.metadata,null,2))}</pre></details>`:"";
+        return `<article class="task"><img src="/${esc(image)}" alt="${esc(labels[row.task_type]||row.task_type)} task image" loading="lazy"><div class="task-body"><div class="row"><span class="tag">${esc(labels[row.task_type]||row.task_type)}</span>${status}</div><h3>Test ${String(row.test_id).padStart(2,"0")}: ${esc(row.question)}</h3><div class="answer"><div><small>Ground truth</small><b>${esc(row.ground_truth)}</b></div><div><small>Model answer</small><b>${esc(answer)}</b></div></div>${metadata}</div></article>`;
+      }).join("");
+    }
+    async function start(){
+      try{
+        const response=await fetch("/results.json",{cache:"no-store"});
+        if(!response.ok)throw new Error(`Could not load results.json (${response.status})`);
+        const data=await response.json();if(!Array.isArray(data))throw new Error("results.json must contain a list of task results");
+        rows=data;
+        const total=rows.length, correct=rows.filter(row=>row.correct).length;
+        document.querySelector("#total").textContent=total;
+        document.querySelector("#correct").textContent=`${correct}/${total}`;
+        document.querySelector("#accuracy").textContent=`${total?Math.round(correct/total*1000)/10:0}%`;
+        const seeds=[...new Set(rows.map(row=>row.seed).filter(seed=>seed!==undefined))];
+        document.querySelector("#seed-label").textContent=seeds.length?`Reproducible seed: ${seeds.join(", ")}`:"";
+        document.querySelector("#run-label").textContent=`Latest run · ${total} tasks · ${correct} correct`;
+        const counts=Object.keys(labels).map(name=>{const group=rows.filter(row=>row.task_type===name), count=group.filter(row=>row.correct).length;return `<div class="type"><span>${labels[name]}</span><strong>${group.length?Math.round(count/group.length*100):0}%</strong><span>${count} of ${group.length} correct</span></div>`;});
+        document.querySelector("#types").innerHTML=counts.join("");
+        const select=document.querySelector("#filter");for(const name of Object.keys(labels)){select.insertAdjacentHTML("beforeend",`<option value="${name}">${labels[name]}</option>`);}
+        render();
+      }catch(error){document.querySelector("#run-label").textContent="Results unavailable";document.querySelector("#tasks").innerHTML=`<div class="error">${esc(error.message)}</div>`;}
+    }
+    document.querySelector("#filter").addEventListener("change",render);
+    document.querySelector("#search").addEventListener("input",render);
+    start();
+  </script>
+</body>
+</html>

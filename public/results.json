@@ -1,0 +1,297 @@
+[
+  {
+    "test_id": 1,
+    "seed": 42,
+    "image_path": "charts\\bar_0.png",
+    "task_type": "bar_chart",
+    "question": "Which bar has the highest value? Reply with ONLY the letter (A, B, C, D, or E).",
+    "ground_truth": "A",
+    "metadata": {
+      "A": 91,
+      "B": 24,
+      "C": 13,
+      "D": 45,
+      "E": 41
+    },
+    "ai_answer": "A",
+    "correct": true
+  },
+  {
+    "test_id": 2,
+    "seed": 42,
+    "image_path": "charts\\pie_1.png",
+    "task_type": "pie_chart",
+    "question": "Which slice is the largest? Reply with ONLY the letter (A, B, C, or D).",
+    "ground_truth": "C",
+    "metadata": {
+      "A": 19,
+      "B": 13,
+      "C": 52,
+      "D": 11
+    },
+    "ai_answer": "C",
+    "correct": true
+  },
+  {
+    "test_id": 3,
+    "seed": 42,
+    "image_path": "charts\\shapes_2.png",
+    "task_type": "shape_count",
+    "question": "How many circles are in this image? Reply with ONLY the number.",
+    "ground_truth": "7",
+    "metadata": {
+      "count": 7
+    },
+    "ai_answer": "7",
+    "correct": true
+  },
+  {
+    "test_id": 4,
+    "seed": 42,
+    "image_path": "charts\\text_3.png",
+    "task_type": "text_reading",
+    "question": "What single word is written in this image? Reply with ONLY the word in capital letters.",
+    "ground_truth": "VISION",
+    "metadata": {
+      "word": "VISION"
+    },
+    "ai_answer": "VISION",
+    "correct": true
+  },
+  {
+    "test_id": 5,
+    "seed": 42,
+    "image_path": "charts\\bar_4.png",
+    "task_type": "bar_chart",
+    "question": "Which bar has the highest value? Reply with ONLY the letter (A, B, C, D, or E).",
+    "ground_truth": "D",
+    "metadata": {
+      "A": 58,
+      "B": 45,
+      "C": 68,
+      "D": 91,
+      "E": 56
+    },
+    "ai_answer": "D",
+    "correct": true
+  },
+  {
+    "test_id": 6,
+    "seed": 42,
+    "image_path": "charts\\pie_5.png",
+    "task_type": "pie_chart",
+    "question": "Which slice is the largest? Reply with ONLY the letter (A, B, C, or D).",
+    "ground_truth": "B",
+    "metadata": {
+      "A": 15,
+      "B": 28,
+      "C": 27,
+      "D": 18
+    },
+    "ai_answer": "B",
+    "correct": true
+  },
+  {
+    "test_id": 7,
+    "seed": 42,
+    "image_path": "charts\\shapes_6.png",
+    "task_type": "shape_count",
+    "question": "How many circles are in this image? Reply with ONLY the number.",
+    "ground_truth": "7",
+    "metadata": {
+      "count": 7
+    },
+    "ai_answer": "6",
+    "correct": false
+  },
+  {
+    "test_id": 8,
+    "seed": 42,
+    "image_path": "charts\\text_7.png",
+    "task_type": "text_reading",
+    "question": "What single word is written in this image? Reply with ONLY the word in capital letters.",
+    "ground_truth": "LAYER",
+    "metadata": {
+      "word": "LAYER"
+    },
+    "ai_answer": "LAYER",
+    "correct": true
+  },
+  {
+    "test_id": 9,
+    "seed": 42,
+    "image_path": "charts\\bar_8.png",
+    "task_type": "bar_chart",
+    "question": "Which bar has the highest value? Reply with ONLY the letter (A, B, C, D, or E).",
+    "ground_truth": "B",
+    "metadata": {
+      "A": 64,
+      "B": 84,
+      "C": 61,
+      "D": 56,
+      "E": 38
+    },
+    "ai_answer": "B",
+    "correct": true
+  },
+  {
+    "test_id": 10,
+    "seed": 42,
+    "image_path": "charts\\pie_9.png",
+    "task_type": "pie_chart",
+    "question": "Which slice is the largest? Reply with ONLY the letter (A, B, C, or D).",
+    "ground_truth": "B",
+    "metadata": {
+      "A": 13,
+      "B": 37,
+      "C": 36,
+      "D": 10
+    },
+    "ai_answer": "B",
+    "correct": true
+  },
+  {
+    "test_id": 11,
+    "seed": 42,
+    "image_path": "charts\\shapes_10.png",
+    "task_type": "shape_count",
+    "question": "How many circles are in this image? Reply with ONLY the number.",
+    "ground_truth": "2",
+    "metadata": {
+      "count": 2
+    },
+    "ai_answer": "2",
+    "correct": true
+  },
+  {
+    "test_id": 12,
+    "seed": 42,
+    "image_path": "charts\\text_11.png",
+    "task_type": "text_reading",
+    "question": "What single word is written in this image? Reply with ONLY the word in capital letters.",
+    "ground_truth": "LAYER",
+    "metadata": {
+      "word": "LAYER"
+    },
+    "ai_answer": "LAYER",
+    "correct": true
+  },
+  {
+    "test_id": 13,
+    "seed": 42,
+    "image_path": "charts\\bar_12.png",
+    "task_type": "bar_chart",
+    "question": "Which bar has the highest value? Reply with ONLY the letter (A, B, C, D, or E).",
+    "ground_truth": "D",
+    "metadata": {
+      "A": 18,
+      "B": 59,
+      "C": 58,
+      "D": 86,
+      "E": 69
+    },
+    "ai_answer": "D",
+    "correct": true
+  },
+  {
+    "test_id": 14,
+    "seed": 42,
+    "image_path": "charts\\pie_13.png",
+    "task_type": "pie_chart",
+    "question": "Which slice is the largest? Reply with ONLY the letter (A, B, C, or D).",
+    "ground_truth": "C",
+    "metadata": {
+      "A": 38,
+      "B": 21,
+      "C": 40,
+      "D": 5
+    },
+    "ai_answer": "C",
+    "correct": true
+  },
+  {
+    "test_id": 15,
+    "seed": 42,
+    "image_path": "charts\\shapes_14.png",
+    "task_type": "shape_count",
+    "question": "How many circles are in this image? Reply with ONLY the number.",
+    "ground_truth": "7",
+    "metadata": {
+      "count": 7
+    },
+    "ai_answer": "7",
+    "correct": true
+  },
+  {
+    "test_id": 16,
+    "seed": 42,
+    "image_path": "charts\\text_15.png",
+    "task_type": "text_reading",
+    "question": "What single word is written in this image? Reply with ONLY the word in capital letters.",
+    "ground_truth": "IMAGE",
+    "metadata": {
+      "word": "IMAGE"
+    },
+    "ai_answer": "IMAGE",
+    "correct": true
+  },
+  {
+    "test_id": 17,
+    "seed": 42,
+    "image_path": "charts\\bar_16.png",
+    "task_type": "bar_chart",
+    "question": "Which bar has the highest value? Reply with ONLY the letter (A, B, C, D, or E).",
+    "ground_truth": "D",
+    "metadata": {
+      "A": 49,
+      "B": 40,
+      "C": 17,
+      "D": 82,
+      "E": 20
+    },
+    "ai_answer": "D",
+    "correct": true
+  },
+  {
+    "test_id": 18,
+    "seed": 42,
+    "image_path": "charts\\pie_17.png",
+    "task_type": "pie_chart",
+    "question": "Which slice is the largest? Reply with ONLY the letter (A, B, C, or D).",
+    "ground_truth": "B",
+    "metadata": {
+      "A": 10,
+      "B": 51,
+      "C": 36,
+      "D": 9
+    },
+    "ai_answer": "B",
+    "correct": true
+  },
+  {
+    "test_id": 19,
+    "seed": 42,
+    "image_path": "charts\\shapes_18.png",
+    "task_type": "shape_count",
+    "question": "How many circles are in this image? Reply with ONLY the number.",
+    "ground_truth": "6",
+    "metadata": {
+      "count": 6
+    },
+    "ai_answer": "6",
+    "correct": true
+  },
+  {
+    "test_id": 20,
+    "seed": 42,
+    "image_path": "charts\\text_19.png",
+    "task_type": "text_reading",
+    "question": "What single word is written in this image? Reply with ONLY the word in capital letters.",
+    "ground_truth": "IMAGE",
+    "metadata": {
+      "word": "IMAGE"
+    },
+    "ai_answer": "IMAGE",
+    "correct": true
+  }
+]

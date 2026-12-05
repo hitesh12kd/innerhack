@@ -3,6 +3,7 @@
 !.env.example
 .venv/
 .runtime/
+.vercel/
 __pycache__/
 *.py[cod]
 .vscode/
